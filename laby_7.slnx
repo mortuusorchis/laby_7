@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="laby_7.vcxproj" />
+  <Project Path="laby_7.vcxproj" Id="ebe31b7b-a81e-40b4-997f-1328bbd22bcb" />
 </Solution>

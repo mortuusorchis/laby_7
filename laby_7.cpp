@@ -2,17 +2,24 @@
 using namespace std;
 void zadanie2_1();
 void zadanie2_2();
-void zadanie2_3();
+void zadanie2_3_1();
+void zadanie2_3_2();
 void zadanie1();
-void zadanie2_();
+void zadanie2_a();
+void zadanie2_b();
 
 
 int main() {
-	zadanie2_1();
-	zadanie2_2();
-	zadanie2_3();
-	zadanie2_();
+	//zadanie2_1();
+	//zadanie2_2();
+	//zadanie2_3_1();
+	//zadanie2_3_2();
+	//zadanie1();
+	zadanie2_a();
+	//zadanie2_b();
 	}
+
+//******************
 
 void zadanie2_1() {
 	const int tableSize = 5;
@@ -21,13 +28,13 @@ void zadanie2_1() {
 
 	int suma_elementow = 0;
 
-	for (int i = 0; i < 5; i++) {
+	for (int i = 0; i < tableSize; i++) {
 		cout << "Podaj liczbe nr " << i + 1 << ": ";
 		cin >> tab[i];
 		suma_elementow = suma_elementow + tab[i];
 	}
 	cout << "Elementy twojej tablicy wraz z przypisanymi indeksami: " << endl;
-	for (int i = 0; i < 5; i++) {
+	for (int i = 0; i < tableSize; i++) {
 
 		cout << "indeks: " << i << " wartosc tablicy: " << tab[i] << endl;
 	}
@@ -38,42 +45,145 @@ void zadanie2_1() {
 
 	int* ptr[tableSize]; // deklaracja tablicy wskaźników
 
+	cout << "Tablica wskaznikow: " << endl;
 	for (int i = 0; i < tableSize; i++) {
 		ptr[i] = &tab[i];
 		cout << "indeks: " << i << " wartosc ze wskaznika: " << *ptr[i] << endl;
 	}
 }
+
+//****************** 
+
 void zadanie2_2() {
 	const int tableSize = 5;
 	int tab[tableSize];
-	int* p = &tab[0];
+	
+	cout << "Wprowadz 5 elementow do tablicy: " << endl;
 
 	for (int i = 0; i < 5; i++) {
 		cout << "Podaj liczbe nr " << i + 1 << ": ";
 		cin >> tab[i];
 	}
+	int* p = &tab[0];
+
 	cout << "Przechodzenie po calej tablisy za pomoca wskaznika p " << endl;
 
 	for (int i = 0; i < tableSize; i++) {
 		cout << "Adres: " << p << "  Wartosc: " << *p << endl;
+		p++; // przejscie do nastepnego elementu
 	}
 }
-void zadanie2_3() {
-	int a, b;
-	cout << "Podaj wartosc a: ";
-	cin >> a;
+//******************
 
-	cout << "Podaj wartosc b: ";
-	cin >> b; 
+int a = 10;
+int b = 20;
+			
+void swap();
+
+void zadanie2_3_1() { // wersja bez wskaźników i ze zmiennymi globalnymi a i b 
+	
+	cout << "Przed zamiana: " << endl;
+	cout << "a = " << a << ", b = " << b << endl;
+
+	swap();
+
+	cout << "Po zamianie: " << endl;
+	cout << "a = " << a << ", b = " << b << endl;
+	}
+
+void swap(){
+	int tmp = a;
+	a = b;
+	b = tmp;
+}
+//******************
+
+void swap(int* c, int* d);
+
+void zadanie2_3_2() { // wersja ze wskaźnikami
+int c = 22;
+int d = 44;
+
+cout << "Przed zamiana: " << endl;
+cout << "c = " << c << " d = " << d << endl;
+
+swap(&c, &d);
+
+cout << "Po zamianie: " << endl;
+cout << "c = " << c << " d = " << d << endl;
+}
+void swap(int* c, int* d) {
+	int tmp = *c;
+	*c = *d;
+	*d = tmp;
 }
 
-void zadanie2_() {
+//******************
+
+void zadanie1() {
+	int a;
+	int* p = &a;
+
+	cout << "Podaj wartosc dla zmiennej a: " << endl;
+	cin >> *p;
+
+	cout << "Adres zmiennej a: " << p << endl;
+	cout << "Wartosc zmiennej a: " << a << endl;
+	cout << "Wartosc przez wskaznik: " << *p << endl;
+}
+
+void zadanie2_a() { // wersja 1
+	int jakas_tablica[10];
+	
+
+	int *wsk = &jakas_tablica[7];
+	
+		for (int i = 0; i < 10; i++) {
+			cout << "Podaj element tablicy o indesie " << i << ": ";
+			cin >> jakas_tablica[i];
+		}
+	
+		cout << endl;
+		cout << "Twoja tablica: ";
+		for (int i = 0; i < 10; i++) {
+			cout << jakas_tablica[i] << " ";
+		}
+		cout << endl;
+
+		cout << "Tablica z zamienionym elementem o indeksie 7: ";
+
+		*wsk = 77;
+		for (int i = 0; i < 10; i++) {
+			cout << jakas_tablica[i] << " ";
+		}
+		cout << endl;
+}
+
+void zadanie2_b() { // wersja 2 
 	int jakas_tablica[10];
 	int* wsk;
-	wsk = jakas_tablica;
 
-		cout << "Tablica na poczatku: " << endl;
-		for (int i = 0; i < 10; i++) {
+	for (int i = 0; i < 10; i++) {
+		cout << "Podaj element tablicy o indeksie " << i << ": ";
+		cin >> jakas_tablica[i];
+	}
+	cout << endl;
+	cout << "Twoja tablica: ";
+	for (int i = 0; i < 10; i++) {
+		cout << jakas_tablica[i] << " ";
+	}
+	cout << endl;
+	wsk = jakas_tablica; // wskazanie na 1 element tablicy
 
-		}
+	for (int i = 0; i < 7; i++) { // lub wsk += 7; -> przejście do elementu o indeksie 7
+		wsk++;
+	}
+
+	*wsk = 77; // zmiana wartości przez wskaźnik
+
+	cout << "Twoja tablica po zmianie elemento o indeksie 7: " << endl;
+	for (int i = 0; i < 10; i++) {
+		cout << jakas_tablica[i] << " ";
+	}
+	cout << endl;
 }
