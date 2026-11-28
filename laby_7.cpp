@@ -7,6 +7,8 @@ void zadanie2_3_2();
 void zadanie1();
 void zadanie2_a();
 void zadanie2_b();
+void zadanie2_1_2();
+void zadanie3();
 
 
 int main() {
@@ -15,8 +17,10 @@ int main() {
 	//zadanie2_3_1();
 	//zadanie2_3_2();
 	//zadanie1();
-	zadanie2_a();
+	//zadanie2_a();
 	//zadanie2_b();
+	//zadanie2_1_2();
+	zadanie3();
 	}
 
 //******************
@@ -136,7 +140,7 @@ void zadanie2_a() { // wersja 1
 	int jakas_tablica[10];
 	
 
-	int *wsk = &jakas_tablica[7];
+	int *wsk = &jakas_tablica[7]; // deklaracja wskaźnika wsk i przypisanie do niego adresu komórki o indeksie 7
 	
 		for (int i = 0; i < 10; i++) {
 			cout << "Podaj element tablicy o indesie " << i << ": ";
@@ -152,7 +156,7 @@ void zadanie2_a() { // wersja 1
 
 		cout << "Tablica z zamienionym elementem o indeksie 7: ";
 
-		*wsk = 77;
+		*wsk = 77; // przypisanie do zmiennej, na którą wskazuje wskaźnik wsk wartości 77
 		for (int i = 0; i < 10; i++) {
 			cout << jakas_tablica[i] << " ";
 		}
@@ -186,4 +190,58 @@ void zadanie2_b() { // wersja 2
 		cout << jakas_tablica[i] << " ";
 	}
 	cout << endl;
+}
+//*******************
+
+void zadanie2_1_2() {
+	int tab[10] = { 0,0,0,0,0,0,0,0,0,0 };
+
+	int* wsk; // deklaracja wskaźnika 
+	
+
+	for (int i = 0; i < 10; i++) {
+		wsk = &tab[i]; // przypisanie do wskaźnika adresu zmiennej tab[i]
+		*wsk = 9; // przypisanie do zmiennej, na która wskazuje wskaźnik wsk, wartości 9
+	}
+	cout << "Nowa tablica: " << endl;
+	for (int i = 0; i < 10; i++) {
+		cout << tab[i] << " ";
+	}
+}
+//******************
+
+void zadanie3() {
+	int rozmiar;
+	float* wsk; // deklaracja wskaźnika typu float
+
+	cout << "Podaj rozmiar tablicy jednowymiarowej: ";
+	cin >> rozmiar;
+	
+	float* tab = new float[rozmiar]; // utworzenie dynamicznej tablicy typu float
+
+	for (int i = 0; i < rozmiar; i++) {
+		wsk = &tab[i]; // przypisanie do wskaźnika wsk adresu zmiennej tab[i]/ 
+		// wsk wskazuje na i-ty element tablicy
+		*wsk = i; // przypisanie do i-tego leemntu tablicy (czyli tego na który wskazuje wsk)
+		// wartości równej jego indeksowi
+	}
+	cout << "Tablica, w ktorej numer indeksu bedzie wartoscia komorki: " << endl;
+	for (int i = 0; i < rozmiar; i++) {
+		cout << tab[i] << " ";
+	}
+
+	float* mip; // deklaracja drugiego wskaźnika do przechodzenia po tablicy
+	mip = &tab[rozmiar - 1];
+
+	cout << endl;
+
+		while(1){
+			cout << *mip << " "; // wyswietlanie wartości aktualnie wskazywanego elementu
+			
+			if (*mip == 0) {
+				break;
+			}
+			mip--; // przejście do poprzedniego elemntu tablicy
+		}
+		delete[] tab;
 }
