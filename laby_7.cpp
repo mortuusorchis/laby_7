@@ -1,4 +1,7 @@
 ﻿#include <iostream>;
+#include <cmath>
+#include <cstdlib>
+#include <iomanip>
 using namespace std;
 void zadanie2_1();
 void zadanie2_2();
@@ -9,6 +12,7 @@ void zadanie2_a();
 void zadanie2_b();
 void zadanie2_1_2();
 void zadanie3();
+void zadanie4();
 
 
 int main() {
@@ -20,7 +24,8 @@ int main() {
 	//zadanie2_a();
 	//zadanie2_b();
 	//zadanie2_1_2();
-	zadanie3();
+	//zadanie3();
+	zadanie4();
 	}
 
 //******************
@@ -244,4 +249,42 @@ void zadanie3() {
 			mip--; // przejście do poprzedniego elemntu tablicy
 		}
 		delete[] tab;
+}
+//******************
+
+double srednia(float* tab, int rozmiar);  // deklaracja funkcji przyjmującej wskaźnik na tablice float i jej rozmiar
+void zadanie4(){
+	int rozmiar;
+
+	cout << "Podaj rozmiar tablicy: ";
+	cin >> rozmiar;
+
+	srand(time(NULL));
+
+	float* tab = new float[rozmiar]; // deklaracja wskaźnika tab
+	// utworzenie dynamicznej tablicy float; tab przechowuje adres pierwszego el tablicy
+	// new float tworzy miejsce w pamięci i zwraca adres tego miejsca 
+	for (int i = 0; i < rozmiar; i++) {
+		tab[i] = rand() % 1000;
+	}
+	double wynik = srednia(tab, rozmiar);
+	cout << "Twoja tablica: " << endl;
+
+	for (int i = 0; i < rozmiar; i++) {
+		cout << setw(4) << tab[i] << "\t";
+	}
+	cout << endl;
+	cout << "Srednia = " << wynik << endl;
+
+	delete[] tab; // usuwanie dynamicznej tablicy
+}
+
+double srednia(float* tab, int rozmiar) { // tab jest wskaźnikiem na pierwszy element tablicy
+	// parametr tab odbiera adres tablicy przekazywany z funkcji zadanie4()
+	float suma = 0;
+
+	for (int i = 0; i < rozmiar; i++) {
+		suma = suma + tab[i];
+	}
+	return suma / rozmiar;
 }
