@@ -13,6 +13,7 @@ void zadanie2_b();
 void zadanie2_1_2();
 void zadanie3();
 void zadanie4();
+void zadanie5();
 
 
 int main() {
@@ -25,7 +26,8 @@ int main() {
 	//zadanie2_b();
 	//zadanie2_1_2();
 	//zadanie3();
-	zadanie4();
+	//zadanie4();
+	zadanie5();
 	}
 
 //******************
@@ -287,4 +289,87 @@ double srednia(float* tab, int rozmiar) { // tab jest wskaźnikiem na pierwszy e
 		suma = suma + tab[i];
 	}
 	return suma / rozmiar;
+}
+//******************
+
+void zadanie5() {
+	int rozmiar;
+
+	srand(time(NULL));
+
+	cout << "Podaj rozmiar tablic: ";
+	cin >> rozmiar;
+	cout << endl;
+
+    float* tab_1 = new float[rozmiar];
+
+	for (int i = 0; i < rozmiar; i++) {
+		tab_1[i] = rand() % 1000;
+	}
+
+	cout << "Twoja tablica 1: " << endl;
+	cout << endl;
+
+	for (int i = 0; i < rozmiar; i++) {
+		cout << setw(4) << tab_1[i] << "\t";
+	}
+	cout << endl;
+
+
+	float* tab_2 = new float[rozmiar];
+
+	for (int i = 0; i < rozmiar; i++) {
+		tab_2[i] = rand() % 1000;
+	}
+
+	cout << "Twoja tablica 2: " << endl;
+	cout << endl;
+
+	for (int i = 0; i < rozmiar; i++) {
+		cout << setw(4) << tab_2[i] << "\t";
+	}
+	cout << endl;
+
+	
+	float* suma = new float[rozmiar];
+
+	for (int i = 0; i < rozmiar; i++) {
+		suma[i] = tab_1[i] + tab_2[i];
+	}
+	cout << "Suma tablic: " << endl;
+	cout << endl;
+	for (int i = 0; i < rozmiar; i++) {
+		cout << setw(6) << suma[i] << "\t";
+	}
+	cout << endl;
+	
+	float* iloczyn = new float[rozmiar];
+
+	for (int i = 0; i < rozmiar; i++) {
+		iloczyn[i] = tab_1[i] * tab_2[i];
+	}
+	cout << "Mnozenie tablic: " << endl;
+	cout << endl;
+	for (int i = 0; i < rozmiar; i++) {
+		cout << setw(7) << iloczyn[i] << "\t";
+	}
+	cout << endl;
+
+	float max = tab_1[0];
+	float min = tab_1[0];
+
+	for (int i = 0; i < rozmiar; i++) {
+		if (tab_1[i] > max) {
+			max = tab_1[i];
+		}
+		if (tab_1[i] < min) {
+			min = tab_1[i];
+		}
+	}
+	cout << endl;
+	cout << "Rozniaca miedzy elementem o najwiekszej i najmniejszej wartosci z tablicy 1: ";
+	cout << "Roznica: " << max - min << endl;
+
+	delete[] tab_1;
+	delete[] tab_2;
 }
