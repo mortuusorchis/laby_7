@@ -14,6 +14,7 @@ void zadanie2_1_2();
 void zadanie3();
 void zadanie4();
 void zadanie5();
+void zadanie6();
 
 
 int main() {
@@ -27,7 +28,8 @@ int main() {
 	//zadanie2_1_2();
 	//zadanie3();
 	//zadanie4();
-	zadanie5();
+	//zadanie5();
+	zadanie6();
 	}
 
 //******************
@@ -372,4 +374,82 @@ void zadanie5() {
 
 	delete[] tab_1;
 	delete[] tab_2;
+}
+//*****************
+
+void zadanie6() {
+	int wiersze, kolumny;
+
+	cout << "Podaj liczbe wierszy dla swoich macierzy: ";
+	cin >> wiersze;
+
+	cout << "Podaj liczbe kolumn dla swoich macierzy: ";
+	cin >> kolumny;
+
+	int** macierz = new int* [wiersze]; // tworzenie tablicy o rozmiarze 'wiersze', której 
+	// elementami są wskaźniki typu int* wskazujące później na kolejne wiersze
+
+	for (int i = 0; i < wiersze; i++) {
+		int* tmp = new int [kolumny];
+		macierz[i] = tmp;
+	}
+	cout << "Podaj wartosci do pierwszej macierzy: " << endl;
+
+	for (int i = 0; i < wiersze; i++) {
+		for (int j = 0; j < kolumny; j++) {
+			cout << "Podaj elemet: ";
+			cin >> macierz[i][j];
+		}
+	}
+
+	for (int i = 0; i < wiersze; i++) {
+		for (int j = 0; j < kolumny; j++) {
+			cout << setw(4) << macierz[i][j] << " ";
+		}
+	}
+
+	for (int i = 0; i < wiersze; i++) {
+		int* tmp = new int[kolumny];
+		macierz[i] = tmp;
+	}
+
+	cout << endl;
+	cout << "Podaj wartosci do drugiej macierzy: " << endl;
+
+	for (int i = 0; i < wiersze; i++) {
+		for (int j = 0; j < kolumny; j++) {
+			cout << "Podaj elemet: ";
+			cin >> macierz[i][j];
+		}
+	}
+
+	for (int i = 0; i < wiersze; i++) {
+		for (int j = 0; j < kolumny; j++) {
+			cout << setw(4) << macierz[i][j] << " ";
+		}
+	}
+
+	cout << "Dodawanie do siebie podanych macierzy: " << endl;
+
+	int** suma = new int* [wiersze];
+
+
+	for (int i = 0; i < wiersze; i++) {
+		int* tmp = new int[kolumny];
+		macierz[i] = tmp;
+	}
+
+	for (int i = 0; i < wiersze; i++) {
+		for (int j = 0; j < wiersze; j++) {
+			suma[i][j] = macierz[i][j] + macierz[i][j];
+		}
+	}
+
+	cout << "Suma macierzy: " << endl;
+
+	for (int i = 0; i < wiersze; i++) {
+		for (int j = 0; j < kolumny; j++) {
+			cout << setw(4) << suma[i][j] << " ";
+		}
+	}
 }
