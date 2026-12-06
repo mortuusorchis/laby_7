@@ -14,8 +14,9 @@ void zadanie2_1_2();
 void zadanie3();
 void zadanie4();
 void zadanie5();
-void zadanie6();
-
+void zadanie6_1();
+void zadanie6_2();
+void zadanie7();
 
 int main() {
 	//zadanie2_1();
@@ -29,7 +30,9 @@ int main() {
 	//zadanie3();
 	//zadanie4();
 	//zadanie5();
-	zadanie6();
+	//zadanie6_1();
+	//zadanie6_2();
+	zadanie7();
 	}
 
 //******************
@@ -377,7 +380,7 @@ void zadanie5() {
 }
 //*****************
 
-void zadanie6() {
+void zadanie6_1() { // wersja dla macierzy prostokątnych
 	int wiersze, kolumny;
 
 	cout << "Podaj liczbe wierszy dla swoich macierzy: ";
@@ -386,31 +389,43 @@ void zadanie6() {
 	cout << "Podaj liczbe kolumn dla swoich macierzy: ";
 	cin >> kolumny;
 
-	int** macierz = new int* [wiersze]; // tworzenie tablicy o rozmiarze 'wiersze', której 
+	// pierwsza macierz
+	int** macierz1 = new int* [wiersze]; // tworzenie tablicy o rozmiarze 'wiersze', której 
 	// elementami są wskaźniki typu int* wskazujące później na kolejne wiersze
 
 	for (int i = 0; i < wiersze; i++) {
-		int* tmp = new int [kolumny];
-		macierz[i] = tmp;
+		int* tmp = new int [kolumny]; // int** macierz1 = new int* [wiersze]; ...  int* tmp = new int [kolumny];  
+		// czyli najpierw tworzę tablicę wskaźników odpowiadających kolejnym wierszom.
+		// Następnie dla każdego elementu tej tablicy tworzę dynamiczną tablicę kolumn i przypisuję jej
+		// adres do odpowiedniego wiersza macierzy.
+		macierz1[i] = tmp; 
+   
 	}
 	cout << "Podaj wartosci do pierwszej macierzy: " << endl;
+	cout << endl;
 
 	for (int i = 0; i < wiersze; i++) {
 		for (int j = 0; j < kolumny; j++) {
-			cout << "Podaj elemet: ";
-			cin >> macierz[i][j];
+			cout << "Podaj elemet[" << i << "][" << j << "]: ";
+			cin >> macierz1[i][j];
 		}
 	}
+	cout << "Twoja pierwsza macierz: " << endl;
+	cout << endl;
 
 	for (int i = 0; i < wiersze; i++) {
 		for (int j = 0; j < kolumny; j++) {
-			cout << setw(4) << macierz[i][j] << " ";
+			cout << setw(4) << macierz1[i][j] << " ";
 		}
+		cout << endl;
 	}
+	
+	// druga macierz
+	int** macierz2 = new int* [wiersze];
 
 	for (int i = 0; i < wiersze; i++) {
 		int* tmp = new int[kolumny];
-		macierz[i] = tmp;
+		macierz2[i] = tmp;
 	}
 
 	cout << endl;
@@ -418,38 +433,254 @@ void zadanie6() {
 
 	for (int i = 0; i < wiersze; i++) {
 		for (int j = 0; j < kolumny; j++) {
-			cout << "Podaj elemet: ";
-			cin >> macierz[i][j];
+			cout << "Podaj elemet[" << i << "][" << j << "]: ";
+			cin >> macierz2[i][j];
 		}
 	}
+	cout << "Twoja druga macierz: " << endl;
+	cout << endl;
 
 	for (int i = 0; i < wiersze; i++) {
 		for (int j = 0; j < kolumny; j++) {
-			cout << setw(4) << macierz[i][j] << " ";
+			cout << setw(4) << macierz2[i][j] << " ";
 		}
+		cout << endl;
 	}
 
-	cout << "Dodawanie do siebie podanych macierzy: " << endl;
+	// macierz sumy
+	cout << "Teraz dodamy do siebie twoje macierze " << endl;
 
 	int** suma = new int* [wiersze];
 
 
 	for (int i = 0; i < wiersze; i++) {
-		int* tmp = new int[kolumny];
-		macierz[i] = tmp;
+		suma[i] = new int[kolumny]; // to jest to samo co int* tmp = new int[kolumny]; suma[i] = tmp;
 	}
 
+	// dodawanie macierzy
 	for (int i = 0; i < wiersze; i++) {
-		for (int j = 0; j < wiersze; j++) {
-			suma[i][j] = macierz[i][j] + macierz[i][j];
+		for (int j = 0; j < kolumny; j++) {
+			suma[i][j] = macierz1[i][j] + macierz2[i][j];
 		}
 	}
-
-	cout << "Suma macierzy: " << endl;
+	cout << endl;
+	cout << "Suma macierzy, czyli twoja macierz wynikowa: " << endl;
+	cout << endl;
 
 	for (int i = 0; i < wiersze; i++) {
 		for (int j = 0; j < kolumny; j++) {
 			cout << setw(4) << suma[i][j] << " ";
 		}
+		cout << endl;
 	}
+	// zwalnianie pamięci
+
+	// najpierw usuwanie wszystkich dynamicznie utworzonych wierszy
+	for (int i = 0; i < wiersze; i++) { // przejście przez wszytskie wiersze macierzy
+
+		delete[] macierz1[i]; // usuwanie dynamicznej tablicy kolumn przypisaną do i - tego wiersza pierwszej macierzy
+		delete[] macierz2[i]; // usuwanie dynamicznej tablicy kolumn przypisaną do i - tego wiersza drugiej macierzy
+		delete[] suma[i]; // usuwanie dynamicznej tablicy kolumn przypisaną do i - tego wiersza macierzy wynikowej
+	}
+	// następnie zwalnianie tablic wskaźników przechowujących adresy poszczególnych wierszy
+	delete[] macierz1; // usuwa tablicę wskaźników pierwszej macierzy 
+	delete[] macierz2; // usuwa tablicę wskaźników drugiej macierzy 
+	delete[] suma; // usuwa tablicę wskaźników macierzy wynikowej 
+}
+
+
+
+void zadanie6_2() { // wersja dla macierzy kwadratowych (zgodnie z poleceniem)
+	int rozmiar;
+
+	cout << "Podaj wymiar macierzy kwadratowej: ";
+	cin >> rozmiar;
+
+	// pierwsza macierz
+	int** macierz1 = new int* [rozmiar];
+
+	for (int i = 0; i < rozmiar; i++) {
+		macierz1[i] = new int[rozmiar];
+
+	}
+	cout << "Podaj wartosci do pierwszej macierzy: " << endl;
+	cout << endl;
+
+	for (int i = 0; i < rozmiar; i++) {
+		for (int j = 0; j < rozmiar; j++) {
+			cout << "Podaj elemet [" << i << "][" << j << "]: ";
+			cin >> macierz1[i][j];
+		}
+	}
+	cout << "Twoja pierwsza macierz: " << endl;
+	cout << endl;
+
+	for (int i = 0; i < rozmiar; i++) {
+		for (int j = 0; j < rozmiar; j++) {
+			cout << setw(4) << macierz1[i][j] << " ";
+		}
+		cout << endl;
+	}
+
+	// druga macierz
+	int** macierz2 = new int* [rozmiar];
+
+	for (int i = 0; i < rozmiar; i++) {
+		macierz2[i] = new int[rozmiar];
+	}
+
+	cout << endl;
+	cout << "Podaj wartosci do drugiej macierzy: " << endl;
+
+	for (int i = 0; i < rozmiar; i++) {
+		for (int j = 0; j < rozmiar; j++) {
+			cout << "Podaj elemet[" << i << "][" << j << "]: ";
+			cin >> macierz2[i][j];
+		}
+	}
+	cout << "Twoja druga macierz: " << endl;
+	cout << endl;
+
+	for (int i = 0; i < rozmiar; i++) {
+		for (int j = 0; j < rozmiar; j++) {
+			cout << setw(4) << macierz2[i][j] << " ";
+		}
+		cout << endl;
+	}
+	// macierz sumy
+	cout << "Teraz dodamy do siebie twoje macierze " << endl;
+
+	int** suma = new int* [rozmiar];
+
+
+	for (int i = 0; i < rozmiar; i++) {
+		suma[i] = new int[rozmiar]; 
+	}
+
+	// dodawanie macierzy
+	for (int i = 0; i < rozmiar; i++) {
+		for (int j = 0; j < rozmiar; j++) {
+			suma[i][j] = macierz1[i][j] + macierz2[i][j];
+		}
+	}
+	cout << endl;
+	cout << "Suma macierzy, czyli twoja macierz wynikowa: " << endl;
+	cout << endl;
+
+	for (int i = 0; i < rozmiar; i++) {
+		for (int j = 0; j < rozmiar; j++) {
+			cout << setw(4) << suma[i][j] << " ";
+		}
+		cout << endl;
+	}
+	// zwalnianie pamięci
+
+	// najpierw usuwanie wszystkich dynamicznie utworzonych wierszy
+	for (int i = 0; i < rozmiar; i++) { // przejście przez wszytskie wiersze macierzy
+
+		delete[] macierz1[i]; // usuwanie dynamicznej tablicy kolumn przypisaną do i - tego wiersza pierwszej macierzy
+		delete[] macierz2[i]; // usuwanie dynamicznej tablicy kolumn przypisaną do i - tego wiersza drugiej macierzy
+		delete[] suma[i]; // usuwanie dynamicznej tablicy kolumn przypisaną do i - tego wiersza macierzy wynikowej
+	}
+	// następnie zwalnianie tablic wskaźników przechowujących adresy poszczególnych wierszy
+	delete[] macierz1; // usuwa tablicę wskaźników pierwszej macierzy 
+	delete[] macierz2; // usuwa tablicę wskaźników drugiej macierzy 
+	delete[] suma; // usuwa tablicę wskaźników macierzy wynikowej
+}
+//**************
+
+void zadanie7() {
+	int rozmiar;
+
+	cout << "Podaj rozmiar macierzy: ";
+	cin >> rozmiar;
+	// pierwsza macierz
+	int** macierz1 = new int* [rozmiar]; 
+
+	for (int i = 0; i < rozmiar; i++) {
+		macierz1[i] = new int [rozmiar];
+
+	}
+	cout << "Podaj wartosci do pierwszej macierzy: " << endl;
+	cout << endl;
+
+	for (int i = 0; i < rozmiar; i++) {
+		for (int j = 0; j < rozmiar; j++) {
+			cout << "Podaj elemet[" << i << "][" << j << "]: ";
+			cin >> macierz1[i][j];
+		}
+	}
+	cout << "Twoja pierwsza macierz: " << endl;
+	cout << endl;
+
+	for (int i = 0; i < rozmiar; i++) {
+		for (int j = 0; j < rozmiar; j++) {
+			cout << setw(4) << macierz1[i][j] << " ";
+		}
+		cout << endl;
+	}
+
+	// druga macierz
+	int** macierz2 = new int* [rozmiar];
+
+	for (int i = 0; i < rozmiar; i++) {
+		macierz2[i] = new int[rozmiar];
+	}
+
+	cout << endl;
+	cout << "Podaj wartosci do drugiej macierzy: " << endl;
+	cout << endl;
+
+	for (int i = 0; i < rozmiar; i++) {
+		for (int j = 0; j < rozmiar; j++) {
+			cout << "Podaj elemet[" << i << "][" << j << "]: ";
+			cin >> macierz2[i][j];
+		}
+	}
+	cout << "Twoja druga macierz: " << endl;
+	cout << endl;
+
+	for (int i = 0; i < rozmiar; i++) {
+		for (int j = 0; j < rozmiar; j++) {
+			cout << setw(4) << macierz2[i][j] << " ";
+		}
+		cout << endl;
+	}
+	// macierz iloczynu
+
+	cout << "Teraz wymnozymy przez siebie podane macierze. " << endl;
+
+	int** iloczyn = new int* [rozmiar];
+
+	for (int i = 0; i < rozmiar; i++) {
+		iloczyn[i] = new int[rozmiar];
+	}
+	// mnożenie przez siebie macierzy
+
+	for (int i = 0; i < rozmiar; i++) {
+		for (int j = 0; j < rozmiar; j++) {
+			iloczyn[i][j] = macierz1[i][j] * macierz2[i][j];
+		}
+	}
+	cout << endl;
+	cout << "Iloczyn macierzy, czyli macierz wynikowa: " << endl;
+
+	for (int i = 0; i < rozmiar; i++) {
+		for (int j = 0; j < rozmiar; j++) {
+			cout << setw(4) << iloczyn[i][j] << " ";
+		}
+		cout << endl;
+	}
+
+	//zwalnianie pamięci
+
+	for (int i = 0; i < rozmiar; i++) {
+
+		delete[] macierz1[i]; // usuwa faktyczne dane jednego wiersza, czyli i - ty wiersz macierzy
+		delete[] macierz2[i];
+		delete[] iloczyn[i];
+	}
+	delete[] macierz1; // usuwa tablice wskaźników przechowujących adresy wierszy
+	delete[] macierz2;
+	delete[] iloczyn;
 }
